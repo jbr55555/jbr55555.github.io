@@ -2,7 +2,7 @@
 // Ordinateur : colonne fixe à gauche. Tablette / téléphone : tiroir ouvert par le bouton ☰ de l'en-tête.
 (function () {
   var GAMES = [
-    { id: "earthwarden", href: "earthwarden.html", icon: "assets/earthwarden/icon.png", name: "Earthwarden", legal: false }, // legal: true quand ses trois pages existent
+    { id: "earthwarden", href: "earthwarden.html", icon: "assets/earthwarden/icon.png", name: "Earthwarden", legal: true, press: true },
     { id: "runes-and-demons", href: "runes-and-demons.html", icon: "assets/runes-and-demons/icon.png", name: "Runes & Demons",
       // Pages légales propres au jeu : <id>-privacy.html, <id>-delete-data.html et <id>-licenses.html
       legal: true }
@@ -44,6 +44,10 @@
         item(g.id + "-delete-data", g.id + "-delete-data.html", bi("Supprimer vos données", "Delete your data"));
         list.lastChild.className = "side-sub";
         item(g.id + "-licenses", g.id + "-licenses.html", bi("Licences", "Licenses"));
+        list.lastChild.className = "side-sub";
+      }
+      if (g.press) {
+        item(g.id + "-press", g.id + "-press.html", bi("Presse", "Press kit"));
         list.lastChild.className = "side-sub";
       }
     });
