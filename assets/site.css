@@ -1,17 +1,20 @@
-/* T55555 Games — cyan sur bleu nuit. Pages du studio : police Exo 2 ; pages de jeux pixel (.theme-pixel) : Jersey 10. */
+/* T55555 Games. Pages du studio : charte neutre ; chaque jeu a son habillage (.theme-<jeu>), aussi utilisé par sa carte sur l'accueil. */
 :root {
-  --bg: #090d1c;
-  --panel: #10172e;
-  --side: #0b1124;
-  --line: #1d6f8f;
-  --cyan: #00ccff;
-  --text: #e6f6ff;
-  --muted: #8fb3c7;
-  --warm: #ff9a5c;
-  --head: "Exo 2", system-ui, sans-serif;
-  --side-w: 260px;
+  --bg: #14161d; --panel: #1d2029; --side: #181a22; --line: #343948;
+  --accent: #6fd0ee; --text: #eef0f5; --muted: #a9b0c0; --warm: #ffb27a;
+  --head: "Exo 2", system-ui, sans-serif; --edge: 1px; --round: 12px; --side-w: 260px;
 }
-.theme-pixel { --head: "Jersey 10", system-ui, sans-serif; }
+.theme-pixel {
+  --bg: #090d1c; --panel: #10172e; --side: #0b1124; --line: #1d6f8f;
+  --accent: #00ccff; --text: #e6f6ff; --muted: #8fb3c7; --warm: #ff9a5c;
+  --head: "Jersey 10", system-ui, sans-serif; --edge: 2px; --round: 0px;
+}
+@font-face { font-family: "Irish Grover"; src: url("earthwarden/IrishGrover.ttf") format("truetype"); font-display: swap; }
+.theme-earthwarden {
+  --bg: #0f0b18; --panel: #1f1a2d; --side: #171222; --line: #4a3d6b;
+  --accent: #ffd24d; --text: #f1ecfa; --muted: #b9adcf; --warm: #a6ec5f;
+  --head: "Irish Grover", system-ui, serif; --edge: 2px; --round: 10px;
+}
 
 * { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
@@ -23,7 +26,7 @@ body {
   overflow-x: hidden;
 }
 img { max-width: 100%; height: auto; display: block; }
-a { color: var(--cyan); }
+a { color: var(--accent); }
 .pixel { image-rendering: pixelated; image-rendering: crisp-edges; }
 
 /* Bilingue : seuls les éléments de la langue active sont visibles */
@@ -31,8 +34,8 @@ html[data-lang="fr"] [lang="en"]:not(html), html[data-lang="en"] [lang="fr"]:not
 
 /* ---------- Sommaire latéral ---------- */
 .sidebar {
-  position: fixed; top: 0; bottom: 0; left: 0; width: var(--side-w);
-  background: var(--side); border-right: 2px solid var(--line);
+  color: var(--text); position: fixed; top: 0; bottom: 0; left: 0; width: var(--side-w);
+  background: var(--side); border-right: var(--edge) solid var(--line);
   display: flex; flex-direction: column; overflow-y: auto; z-index: 30;
   padding: 20px 14px;
 }
@@ -47,7 +50,7 @@ html[data-lang="fr"] [lang="en"]:not(html), html[data-lang="en"] [lang="fr"]:not
 }
 .side-list a img { width: 28px; height: 28px; border-radius: 4px; }
 .side-list a:hover { background: var(--panel); }
-.side-list a.active { border-left-color: var(--cyan); background: var(--panel); color: var(--cyan); }
+.side-list a.active { border-left-color: var(--accent); background: var(--panel); color: var(--accent); }
 .side-heading { padding: 18px 10px 4px; font-size: 13px; text-transform: uppercase; letter-spacing: .12em; color: var(--muted); }
 .side-foot { margin-top: auto; padding-top: 16px; border-top: 1px solid var(--line); font-size: 15px; }
 
@@ -56,11 +59,11 @@ html[data-lang="fr"] [lang="en"]:not(html), html[data-lang="en"] [lang="fr"]:not
 .page > main { flex: 1; }
 .wrap { max-width: 1040px; margin: 0 auto; padding: 0 24px; width: 100%; }
 
-header.top { position: sticky; top: 0; z-index: 20; background: rgba(9, 13, 28, .92); backdrop-filter: blur(6px); border-bottom: 1px solid var(--line); }
+header.top { position: sticky; top: 0; z-index: 20; background: color-mix(in srgb, var(--bg) 92%, transparent); backdrop-filter: blur(6px); border-bottom: 1px solid var(--line); }
 header.top .wrap { display: flex; align-items: center; gap: 12px; min-height: 60px; }
 .menu-btn {
   display: none; font: inherit; font-size: 22px; line-height: 1; width: 44px; height: 44px;
-  background: transparent; color: var(--cyan); border: 2px solid var(--line); cursor: pointer;
+  background: transparent; color: var(--accent); border: var(--edge) solid var(--line); cursor: pointer;
 }
 .top-brand { display: none; align-items: center; gap: 10px; text-decoration: none; color: var(--text); font-family: var(--head); font-size: 20px; font-weight: 600; }
 .top-brand img { width: 32px; height: 32px; }
@@ -68,16 +71,16 @@ header.top .wrap { display: flex; align-items: center; gap: 12px; min-height: 60
 .lang { display: flex; gap: 6px; }
 .lang button {
   font: 600 15px/1 system-ui, sans-serif; letter-spacing: .06em;
-  background: transparent; color: var(--muted); border: 2px solid var(--line);
+  background: transparent; color: var(--muted); border: var(--edge) solid var(--line);
   padding: 8px 10px; min-width: 44px; cursor: pointer;
 }
-.lang button[aria-pressed="true"] { color: var(--bg); background: var(--cyan); border-color: var(--cyan); }
+.lang button[aria-pressed="true"] { color: var(--bg); background: var(--accent); border-color: var(--accent); }
 a:focus-visible, button:focus-visible { outline: 3px solid var(--warm); outline-offset: 2px; }
 
 /* ---------- Contenu ---------- */
 h1, h2, h3 { font-family: var(--head); line-height: 1.15; }
-h1 { font-size: clamp(34px, 6vw, 56px); color: var(--cyan); margin: 0 0 10px; font-weight: 700; }
-h2 { font-size: clamp(26px, 4vw, 34px); color: var(--cyan); margin: 48px 0 16px; font-weight: 600; }
+h1 { font-size: clamp(34px, 6vw, 56px); color: var(--accent); margin: 0 0 10px; font-weight: 700; }
+h2 { font-size: clamp(26px, 4vw, 34px); color: var(--accent); margin: 48px 0 16px; font-weight: 600; }
 h3 { font-size: 24px; margin: 0 0 6px; font-weight: 600; }
 .theme-pixel h1, .theme-pixel h2, .theme-pixel h3 { font-weight: 400; letter-spacing: .04em; }
 .theme-pixel h3 { font-size: 28px; }
@@ -90,17 +93,17 @@ h3 { font-size: 24px; margin: 0 0 6px; font-weight: 600; }
 .games { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 20px; }
 .card {
   display: block; text-decoration: none; color: var(--text);
-  background: var(--panel); border: 2px solid var(--line);
+  background: var(--panel); border: var(--edge) solid var(--line);
   transition: transform .15s ease, border-color .15s ease;
 }
-.card:hover { transform: translateY(-3px); border-color: var(--cyan); }
+.card:hover { transform: translateY(-3px); border-color: var(--accent); }
 .card .shot { aspect-ratio: 1024 / 500; background: #000; overflow: hidden; }
 .card .shot img { width: 100%; height: 100%; object-fit: cover; }
 .card .body { display: flex; gap: 14px; padding: 16px; align-items: flex-start; }
-.card .icon { width: 64px; height: 64px; flex: none; border: 2px solid var(--line); }
+.card .icon { width: 64px; height: 64px; flex: none; border: var(--edge) solid var(--line); }
 .card h3 { font-family: var(--head); }
 .card p { margin: 0; color: var(--muted); }
-.badge { display: inline-block; margin-top: 10px; padding: 2px 10px; font-size: 14px; font-weight: 600; letter-spacing: .04em; color: var(--warm); border: 2px solid var(--warm); }
+.badge { display: inline-block; margin-top: 10px; padding: 2px 10px; font-size: 14px; font-weight: 600; letter-spacing: .04em; color: var(--warm); border: var(--edge) solid var(--warm); }
 .card.soon { border-style: dashed; display: flex; align-items: center; justify-content: center; min-height: 180px; color: var(--muted); font-size: 18px; }
 .card.soon:hover { transform: none; border-color: var(--line); }
 
@@ -108,18 +111,18 @@ h3 { font-size: 24px; margin: 0 0 6px; font-weight: 600; }
 .game-hero { display: grid; grid-template-columns: 220px 1fr; gap: 32px; align-items: center; padding: 40px 0 8px; }
 .game-hero .logo { width: 220px; }
 .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 18px; }
-.btn { display: inline-block; text-decoration: none; padding: 8px 18px; font-family: var(--head); font-size: 20px; border: 2px solid var(--cyan); color: var(--cyan); }
+.btn { display: inline-block; text-decoration: none; padding: 8px 18px; font-family: var(--head); font-size: 20px; border: var(--edge) solid var(--accent); color: var(--accent); }
 .theme-pixel .btn { font-size: 22px; letter-spacing: .04em; }
 .btn.disabled { border-color: var(--line); color: var(--muted); cursor: default; }
 .gallery { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
-.gallery img { width: 100%; border: 2px solid var(--line); background: #000; }
+.gallery img { width: 100%; border: var(--edge) solid var(--line); background: #000; }
 .features { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 16px; }
-.feature { background: var(--panel); border: 2px solid var(--line); padding: 16px; }
-.feature h3 { color: var(--cyan); }
+.feature { background: var(--panel); border: var(--edge) solid var(--line); padding: 16px; }
+.feature h3 { color: var(--accent); }
 .feature p { margin: 0; color: var(--muted); }
 
 /* Texte long (politique de confidentialité) */
-.doc section { background: var(--panel); border: 2px solid var(--line); padding: 8px 24px 20px; margin-top: 28px; scroll-margin-top: 76px; }
+.doc section { background: var(--panel); border: var(--edge) solid var(--line); padding: 8px 24px 20px; margin-top: 28px; scroll-margin-top: 76px; }
 .doc h2 { font-size: 24px; margin: 28px 0 8px; }
 .doc .muted { color: var(--muted); font-size: .9em; }
 
@@ -150,12 +153,37 @@ footer.bottom .wrap { display: flex; flex-wrap: wrap; gap: 8px 24px; }
 @media (prefers-reduced-motion: reduce) { .card, .sidebar { transition: none; } }
 
 /* Page contact */
-.contact-box { background: var(--panel); border: 2px solid var(--line); padding: 24px; margin-top: 28px; max-width: 640px; }
+.contact-box { background: var(--panel); border: var(--edge) solid var(--line); padding: 24px; margin-top: 28px; max-width: 640px; }
 .contact-mail { font-family: var(--head); font-size: clamp(20px, 4vw, 28px); color: var(--text); word-break: break-all; user-select: all; }
 button.btn { background: transparent; cursor: pointer; }
-.btn.primary { background: var(--cyan); color: var(--bg); }
+.btn.primary { background: var(--accent); color: var(--bg); }
 .copied { color: var(--warm); margin: 12px 0 0; }
 footer.bottom .social { display: inline-flex; flex-wrap: wrap; gap: 4px 14px; margin-left: auto; }
-footer.bottom .social a { color: var(--cyan); }
+footer.bottom .social a { color: var(--accent); }
 .side-list li.side-sub a { padding-left: 48px; font-size: 14px; color: var(--muted); }
-.side-list li.side-sub a.active { color: var(--cyan); }
+.side-list li.side-sub a.active { color: var(--accent); }
+
+/* ---------- Coins, cartes aux couleurs du jeu, habillage Earthwarden ---------- */
+.card, .feature, .doc section, .contact-box { border-radius: var(--round); }
+.card { overflow: hidden; }
+.btn, .lang button, .menu-btn, .badge, .card .icon, .gallery img, .side-list a { border-radius: calc(var(--round) * .6); }
+.side-list a { border-left: 0; }
+.theme-pixel .side-list a { border-left: 3px solid transparent; }
+.theme-pixel .side-list a.active { border-left-color: var(--accent); }
+.hero h1 { color: var(--text); }
+.games { grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); }
+.card h3 { color: var(--accent); }
+.card.theme-pixel h3 { font-weight: 400; font-size: 30px; }
+.card.theme-earthwarden h3, .theme-earthwarden h1, .theme-earthwarden h2, .theme-earthwarden h3 { font-weight: 400; }
+.card { display: flex; flex-direction: column; }
+.theme-earthwarden .side-brand span { font-family: "Exo 2", system-ui, sans-serif; }
+.theme-earthwarden .top-brand { font-family: "Exo 2", system-ui, sans-serif; }
+.ew-hero { padding-top: min(35%, 60vh); background: linear-gradient(to bottom, transparent 40%, color-mix(in srgb, var(--bg) 70%, transparent) 62%, var(--bg) 78%), url("earthwarden/hero.jpg") top center / 100% auto no-repeat; }
+.ew-hero h1 { font-size: clamp(48px, 9vw, 92px); margin: 0; text-shadow: 0 3px 0 #140c22, 0 0 18px #140c22; }
+.ew-hero .sub { font-family: var(--head); font-size: clamp(20px, 3vw, 30px); color: #d9c2ff; margin: 0 0 14px; text-shadow: 0 2px 6px #140c22; }
+.ew-hero .lead { color: var(--text); max-width: 660px; }
+.theme-earthwarden .feature h3 { font-size: 23px; }
+.theme-earthwarden .features { grid-template-columns: repeat(auto-fill, minmax(min(100%, 290px), 1fr)); }
+.theme-earthwarden .gallery { grid-template-columns: 1fr; gap: 20px; }
+.gallery a { display: block; } .gallery a img { display: block; height: auto; }
+@media (max-width: 640px) { .ew-hero { padding-top: 250px; background: linear-gradient(to bottom, transparent 150px, var(--bg) 335px), url("earthwarden/hero.jpg") top center / auto 340px no-repeat; } }

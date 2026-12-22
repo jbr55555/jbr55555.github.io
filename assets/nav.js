@@ -2,6 +2,7 @@
 // Ordinateur : colonne fixe à gauche. Tablette / téléphone : tiroir ouvert par le bouton ☰ de l'en-tête.
 (function () {
   var GAMES = [
+    { id: "earthwarden", href: "earthwarden.html", icon: "assets/earthwarden/icon.png", name: "Earthwarden", legal: false }, // legal: true quand ses trois pages existent
     { id: "runes-and-demons", href: "runes-and-demons.html", icon: "assets/runes-and-demons/icon.png", name: "Runes & Demons",
       // Pages légales propres au jeu : <id>-privacy.html, <id>-delete-data.html et <id>-licenses.html
       legal: true }
