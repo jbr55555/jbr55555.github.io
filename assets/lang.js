@@ -1,31 +1,26 @@
-// Langue du site : choix mémorisé, sinon langue du navigateur (français si elle commence par "fr", anglais sinon)
+// Pages légales : le site est en anglais. Le bouton « Français » (ou #fr dans l'adresse) traduit la page affichée,
+// sans rien mémoriser : la page suivante s'ouvre de nouveau en anglais.
 (function () {
   var root = document.documentElement;
-  var saved = null;
-  try { saved = localStorage.getItem("lang"); } catch (e) {}
-  var lang = saved === "fr" || saved === "en" ? saved
-    : ((navigator.language || "en").toLowerCase().indexOf("fr") === 0 ? "fr" : "en");
+  try { localStorage.removeItem("lang"); } catch (e) {} // ancien choix mémorisé, qui faisait changer de langue d'une page à l'autre
 
   function apply(l) {
     root.setAttribute("data-lang", l);
     root.setAttribute("lang", l);
-    var buttons = document.querySelectorAll(".lang button");
-    for (var i = 0; i < buttons.length; i++)
-      buttons[i].setAttribute("aria-pressed", buttons[i].getAttribute("data-set-lang") === l ? "true" : "false");
+    document.querySelectorAll(".lang button").forEach(function (b) {
+      b.setAttribute("aria-pressed", b.getAttribute("data-set-lang") === l ? "true" : "false");
+    });
     var t = root.getAttribute("data-title-" + l);
     if (t) document.title = t;
   }
+  function fromHash() { return location.hash === "#fr" ? "fr" : "en"; }
 
-  apply(lang);
+  apply(fromHash());
+  window.addEventListener("hashchange", function () { apply(fromHash()); });
   document.addEventListener("DOMContentLoaded", function () {
-    apply(lang);
-    var buttons = document.querySelectorAll(".lang button");
-    for (var i = 0; i < buttons.length; i++) {
-      buttons[i].addEventListener("click", function () {
-        lang = this.getAttribute("data-set-lang");
-        try { localStorage.setItem("lang", lang); } catch (e) {}
-        apply(lang);
-      });
-    }
+    apply(fromHash());
+    document.querySelectorAll(".lang button").forEach(function (b) {
+      b.addEventListener("click", function () { apply(b.getAttribute("data-set-lang")); });
+    });
   });
 })();

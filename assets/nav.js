@@ -1,12 +1,17 @@
-// Sommaire latéral commun à toutes les pages (une seule liste à tenir à jour quand un jeu s'ajoute).
-// Ordinateur : colonne fixe à gauche. Tablette / téléphone : tiroir ouvert par le bouton ☰ de l'en-tête.
+// En-tête et pied de page communs à toutes les pages (une seule liste à tenir à jour quand un jeu s'ajoute).
 (function () {
   var GAMES = [
-    { id: "earthwarden", href: "earthwarden.html", icon: "assets/earthwarden/icon.png", name: "Earthwarden", legal: true, licenses: false, press: true }, // crédits : dans le jeu
-    { id: "runes-and-demons", href: "runes-and-demons.html", icon: "assets/runes-and-demons/icon.png", name: "Runes & Demons",
-      // Pages légales propres au jeu : <id>-privacy.html, <id>-delete-data.html et <id>-licenses.html
-      legal: true }
-    // { id: "nexus", href: "nexus.html", icon: "assets/nexus/icon.png", name: "Nexus" },
+    { id: "earthwarden", name: "Earthwarden", links: [["press", "Press kit"], ["privacy", "Privacy"], ["delete-data", "Delete your data"]] }, // crédits : dans le jeu
+    // Pages propres au jeu : <id>.html et <id>-<page>.html
+    { id: "runes-and-demons", name: "Runes & Demons", links: [["privacy", "Privacy"], ["delete-data", "Delete your data"], ["licenses", "Licenses"]] }
+  ];
+  var SOCIAL = [
+    ["Instagram", "https://www.instagram.com/t55555.games/"],
+    ["Facebook", "https://www.facebook.com/t55555games/"],
+    ["X", "https://x.com/t55555games"],
+    ["YouTube", "https://www.youtube.com/@t55555games"],
+    ["TikTok", "https://www.tiktok.com/@t55555games"],
+    ["Bluesky", "https://bsky.app/profile/t55555games.bsky.social"]
   ];
 
   function el(tag, attrs, children) {
@@ -15,66 +20,37 @@
     (children || []).forEach(function (c) { e.appendChild(typeof c === "string" ? document.createTextNode(c) : c); });
     return e;
   }
-  function bi(fr, en) { return [el("span", { lang: "fr" }, [fr]), el("span", { lang: "en" }, [en])]; }
 
   document.addEventListener("DOMContentLoaded", function () {
-    var body = document.body;
-    var page = body.getAttribute("data-page");
-    var pixel = body.classList.contains("theme-pixel");
-    var side = document.getElementById("sidebar");
-    if (!side) return;
-
-    var logo = el("img", { src: pixel ? "assets/studio-logo-pixel.png" : "assets/studio-logo.png", alt: "", width: "40", height: "40" });
-    if (pixel) logo.className = "pixel";
-    var brand = el("a", { class: "side-brand", href: "./" }, [logo, el("span", {}, ["T55555 Games"])]);
-
-    var list = el("ul", { class: "side-list" });
-    function item(id, href, content) {
-      var a = el("a", { href: href }, content);
-      if (id === page) { a.className = "active"; a.setAttribute("aria-current", "page"); }
-      list.appendChild(el("li", {}, [a]));
+    var page = document.body.getAttribute("data-page");
+    function link(id, href, text) {
+      var a = el("a", { href: href }, [text]);
+      if (id === page) a.setAttribute("aria-current", "page");
+      return a;
     }
-    item("home", "./", bi("Accueil", "Home"));
-    list.appendChild(el("li", { class: "side-heading" }, bi("Jeux", "Games")));
-    GAMES.forEach(function (g) {
-      item(g.id, g.href, [el("img", { src: g.icon, alt: "", width: "28", height: "28" }), el("span", {}, [g.name])]);
-      if (g.legal) {
-        item(g.id + "-privacy", g.id + "-privacy.html", bi("Confidentialité", "Privacy"));
-        list.lastChild.className = "side-sub";
-        item(g.id + "-delete-data", g.id + "-delete-data.html", bi("Supprimer vos données", "Delete your data"));
-        list.lastChild.className = "side-sub";
-        if (g.licenses !== false) {
-          item(g.id + "-licenses", g.id + "-licenses.html", bi("Licences", "Licenses"));
-          list.lastChild.className = "side-sub";
-        }
-      }
-      if (g.press) {
-        item(g.id + "-press", g.id + "-press.html", bi("Presse", "Press kit"));
-        list.lastChild.className = "side-sub";
-      }
-    });
 
-    var foot = el("ul", { class: "side-list side-foot" });
-    var contact = el("a", { href: "contact.html" }, ["Contact"]);
-    if (page === "contact") { contact.className = "active"; contact.setAttribute("aria-current", "page"); }
-    foot.appendChild(el("li", {}, [contact]));
-
-    side.appendChild(brand);
-    side.appendChild(el("nav", { "aria-label": "Sommaire / Contents" }, [list]));
-    side.appendChild(foot);
-
-    // Tiroir (tablette / téléphone)
-    var toggle = document.getElementById("menu-toggle");
-    var scrim = el("div", { class: "scrim", hidden: "" });
-    body.appendChild(scrim);
-    function setOpen(open) {
-      body.classList.toggle("menu-open", open);
-      if (toggle) toggle.setAttribute("aria-expanded", open ? "true" : "false");
-      if (open) scrim.removeAttribute("hidden"); else scrim.setAttribute("hidden", "");
+    var top = document.getElementById("top");
+    if (top) {
+      var nav = el("nav", { "aria-label": "Main" }, GAMES.map(function (g) { return link(g.id, g.id + ".html", g.name); }));
+      nav.appendChild(link("contact", "contact.html", "Contact"));
+      top.appendChild(el("div", { class: "wrap" }, [
+        el("a", { class: "brand", href: "./", "aria-label": "T55555 Games, home" }, [
+          el("img", { src: "assets/studio-logo.png", alt: "", width: "36", height: "36" }), el("span", {}, ["T55555 Games"])]),
+        nav]));
     }
-    if (toggle) toggle.addEventListener("click", function () { setOpen(!body.classList.contains("menu-open")); });
-    scrim.addEventListener("click", function () { setOpen(false); });
-    document.addEventListener("keydown", function (e) { if (e.key === "Escape") setOpen(false); });
-    side.addEventListener("click", function (e) { if (e.target.closest("a")) setOpen(false); });
+
+    var foot = document.getElementById("footer");
+    if (foot) {
+      var follow = el("div", { class: "follow", id: "follow" }, [el("strong", {}, ["Follow the studio"]),
+        el("div", { class: "links" }, SOCIAL.map(function (s) { return el("a", { href: s[1], target: "_blank", rel: "noopener" }, [s[0]]); }))]);
+      var cols = el("div", { class: "cols" }, GAMES.map(function (g) {
+        return el("div", {}, [el("strong", {}, [g.name])].concat(g.links.map(function (l) {
+          return link(g.id + "-" + l[0], g.id + "-" + l[0] + ".html", l[1]);
+        })));
+      }));
+      cols.appendChild(el("div", {}, [el("strong", {}, ["T55555 Games"]), link("home", "./", "Home"), link("contact", "contact.html", "Contact")]));
+      foot.appendChild(el("div", { class: "wrap" }, [follow, cols, el("p", {}, ["© 2026 T55555 Games"])]));
+      if (location.hash === "#follow") follow.scrollIntoView();
+    }
   });
 })();

@@ -9,21 +9,14 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/site.css">
-<script src="assets/nav.js" defer></script>
+<link rel="stylesheet" href="assets/site.css?v=2">
+<script src="assets/nav.js?v=2" defer></script>
 </head>
 <body data-page="contact">
-<aside class="sidebar" id="sidebar"></aside>
-<div class="page">
-  <header class="top">
-    <div class="wrap">
-      <button class="menu-btn" id="menu-toggle" type="button" aria-controls="sidebar" aria-expanded="false" aria-label="Menu">☰</button>
-      <a class="top-brand" href="./"><img src="assets/studio-logo.png" alt="" width="32" height="32"><span>T55555 Games</span></a>
-      <div class="spacer"></div>
-    </div>
-  </header>
-  <main class="wrap">
-    <section class="hero" style="display:block">
+<header class="top" id="top"></header>
+  <main>
+<div class="wrap">
+    <section class="contact-head">
       <h1>Contact</h1>
       <p class="lead">A question, a bug, an idea, or a request to delete your data? Write to me:</p>
     </section>
@@ -35,20 +28,9 @@
       </div>
       <p class="copied" id="copied" hidden><span>Address copied!</span></p>
     </div>
-  </main>
-  <footer class="bottom">
-    <div class="wrap">
-      <span>© 2026 T55555 Games</span>
-      <span class="social"><span>Follow the studio:</span>
-      <a href="https://www.youtube.com/@t55555games" target="_blank" rel="noopener">YouTube</a>
-      <a href="https://www.tiktok.com/@t55555games" target="_blank" rel="noopener">TikTok</a>
-      <a href="https://www.instagram.com/t55555.games/" target="_blank" rel="noopener">Instagram</a>
-      <a href="https://www.facebook.com/t55555games/" target="_blank" rel="noopener">Facebook</a>
-      <a href="https://x.com/t55555games" target="_blank" rel="noopener">X</a> ·
-      <a href="https://bsky.app/profile/t55555games.bsky.social" target="_blank" rel="noopener">Bluesky</a></span>
-    </div>
-  </footer>
-</div>
+  </div>
+</main>
+<footer class="bottom" id="footer"></footer>
 <script>
   document.getElementById("copy").addEventListener("click", function () {
     var text = document.getElementById("mail").textContent;
