@@ -8,10 +8,7 @@
   var SOCIAL = [
     ["Instagram", "https://www.instagram.com/t55555.games/"],
     ["Facebook", "https://www.facebook.com/t55555games/"],
-    ["X", "https://x.com/t55555games"],
-    ["YouTube", "https://www.youtube.com/@t55555games"],
-    ["TikTok", "https://www.tiktok.com/@t55555games"],
-    ["Bluesky", "https://bsky.app/profile/t55555games.bsky.social"]
+    ["X", "https://x.com/t55555games"]
   ];
 
   function el(tag, attrs, children) {
