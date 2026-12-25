@@ -53,11 +53,23 @@
   }
 }
 </script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "VideoObject",
+  "name": "Earthwarden: Dungeon Builder – Gameplay Trailer (Android)",
+  "description": "Dig into the mountain, build your dungeon, attract creatures and defend your Heart against raiders.",
+  "thumbnailUrl": "https://jbr55555.github.io/assets/earthwarden/trailer.jpg",
+  "uploadDate": "2026-12-25",
+  "duration": "PT30S",
+  "embedUrl": "https://www.youtube-nocookie.com/embed/eO8ge--Gf3Y"
+}
+</script>
 <link rel="icon" type="image/png" href="assets/earthwarden/icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/site.css?v=2">
+<link rel="stylesheet" href="assets/site.css?v=4">
 <script src="assets/nav.js?v=3" defer></script>
 </head>
 <body data-page="earthwarden">
@@ -72,6 +84,10 @@
       </div>
     </section>
     <div class="wrap">
+      <h2>Trailer</h2>
+      <a class="trailer" href="https://www.youtube.com/watch?v=eO8ge--Gf3Y" target="_blank" rel="noopener" data-video="eO8ge--Gf3Y" aria-label="Play the Earthwarden trailer (30 seconds, YouTube)">
+        <img src="assets/earthwarden/trailer.jpg" alt="Earthwarden trailer: the creatures gathered around the dungeon Heart" width="1280" height="720" loading="lazy"><span class="play" aria-hidden="true"></span>
+      </a>
       <h2>Screenshots</h2>
       <div class="gallery">
         <a href="assets/earthwarden/dungeon.jpg" target="_blank" rel="noopener">
@@ -104,5 +120,17 @@
     </div>
   </main>
 <footer class="bottom" id="footer"></footer>
+<script>
+  // Rien n'est chargé depuis YouTube avant le clic
+  document.querySelector(".trailer").addEventListener("click", function (e) {
+    if (e.ctrlKey || e.metaKey || e.shiftKey) return;
+    e.preventDefault();
+    var f = document.createElement("iframe");
+    f.src = "https://www.youtube-nocookie.com/embed/" + this.getAttribute("data-video") + "?autoplay=1&rel=0";
+    f.title = "Earthwarden trailer"; f.allow = "autoplay; fullscreen; encrypted-media; picture-in-picture"; f.allowFullscreen = true;
+    f.referrerPolicy = "strict-origin-when-cross-origin"; f.className = "trailer";
+    this.replaceWith(f); f.focus();
+  });
+</script>
 </body>
 </html>
